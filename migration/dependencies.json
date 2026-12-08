@@ -1,0 +1,544 @@
+{
+  "baseline": "bc7afe362ea629653492ac761b36243d0a91b3f5",
+  "crates": {
+    "aead-0.6.1": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
+    },
+    "argon2-0.6.0": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "134c52ddac6d63c576bef8168db10c83c49c26444ecbc68060fef078925a901c"
+    },
+    "base64ct-1.8.3": {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+    },
+    "bitflags-2.13.2": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+    },
+    "blake2-0.11.0": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "5b5d4d889834ee8ecfc0f8426ad30faf7cdcb10f741a8e6d7224d95325479f6f"
+    },
+    "block-buffer-0.10.4": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+    },
+    "block-buffer-0.12.1": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+    },
+    "cfg-if-1.0.5": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+    },
+    "chacha20-0.10.2": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+    },
+    "chacha20poly1305-0.11.0": {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "9b89e1c441e926b9c82a8d023f6e1b7ae0adcfaa7d621814e4d60789bac751cb"
+    },
+    "cipher-0.5.2": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c"
+    },
+    "cmov-0.5.4": {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+    },
+    "cpufeatures-0.2.17": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+    },
+    "cpufeatures-0.3.1": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
+    },
+    "crypto-common-0.1.7": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+    },
+    "crypto-common-0.2.2": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+    },
+    "ctutils-0.4.8": {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
+    },
+    "digest-0.10.7": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+    },
+    "digest-0.11.3": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+    },
+    "dlmalloc-0.2.14": {
+      "license": "MIT/Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "service"
+      ],
+      "sha256": "ad5208a115eaba24916f7456929832e310a81518c641f93fee4f89aa93aa3675"
+    },
+    "errno-0.3.14": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+    },
+    "fastrand-2.5.0": {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+    },
+    "generic-array-0.14.7": {
+      "license": "MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+    },
+    "getrandom-0.4.3": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
+    },
+    "hkdf-0.13.0": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "4aaa26c720c68b866f2c96ef5c1264b3e6f473fe5d4ce61cd44bbe913e553018"
+    },
+    "hmac-0.13.0": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
+    },
+    "hybrid-array-0.4.15": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
+    },
+    "inout-0.2.6": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "3a580c13f0ffc335ef42dd3f6b1a41b726051c5e1656d9a3aa6fddb3c5dfbbf9"
+    },
+    "itoa-1.0.18": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+    },
+    "libc-0.2.191": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+    },
+    "linux-raw-sys-0.12.1": {
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+    },
+    "memchr-2.8.3": {
+      "license": "Unlicense OR MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+    },
+    "once_cell-1.21.4": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+    },
+    "poly1305-0.9.1": {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "6e2d0073b297041425c7c3df6eb4792d598a15323fe63346852b092eca02904c"
+    },
+    "proc-macro2-1.0.107": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+    },
+    "quote-1.0.47": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+    },
+    "r-efi-6.0.0": {
+      "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+    },
+    "rustix-1.1.6": {
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+    },
+    "serde-1.0.229": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+    },
+    "serde_core-1.0.229": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+    },
+    "serde_derive-1.0.229": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+    },
+    "serde_json-1.0.154": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+    },
+    "sha2-0.10.9": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+    },
+    "sha2-0.11.1": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+    },
+    "spin-0.9.9": {
+      "license": "MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "3763264f6b73151db08c50ff20d7d8a0b8796e021cdea7ceedad07b80155fa0e"
+    },
+    "syn-3.0.9": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+    },
+    "tempfile-3.27.0": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+    },
+    "typenum-1.20.1": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+    },
+    "unicode-ident-1.0.27": {
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+    },
+    "universal-hash-0.6.1": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "f4987bdc12753382e0bec4a65c50738ffaabc998b9cdd1f952fb5f39b0048a96"
+    },
+    "version_check-0.9.5": {
+      "license": "MIT/Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+    },
+    "windows-link-0.2.1": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+    },
+    "windows-sys-0.61.2": {
+      "license": "MIT OR Apache-2.0",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+    },
+    "zeroize-1.9.1": {
+      "license": "Apache-2.0 OR MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+    },
+    "zmij-1.0.23": {
+      "license": "MIT",
+      "license_file": null,
+      "locks": [
+        "engine",
+        "service"
+      ],
+      "sha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+    }
+  },
+  "engine": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+  "locks": {
+    "engine": {
+      "local": [
+        "novafs-0.9.13"
+      ],
+      "sha256": "62347549ae5834e5c839567162a6ec5d77fee7ffe29aa6acb291d6346ce07251"
+    },
+    "service": {
+      "local": [
+        "novafs-0.9.13",
+        "novaos-identity-0.1.0",
+        "novaos-storage-0.20.0"
+      ],
+      "sha256": "e159fb472c1c35b6edbb96d5c7743311591b50fd5519e441ff751049f3df902b"
+    }
+  },
+  "os": "84d18d6eaf5a2ae09e5d24386d99ca98ceda0f76",
+  "os_git_objects": {
+    "novaOS/.cargo": "46ca699d9ab0b59995736ed687b30c841635b162",
+    "novaOS/Makefile": "be35fd6884401f4dbda2b5b31fab9c85f8727c18",
+    "novaOS/abi": "59dcf4c0689755c49a6d24181789f82edbb88391",
+    "novaOS/abi/block.rs": "752c5eb7f62f1cf8ddc68f28b649bb611d373571",
+    "novaOS/abi/block_stream.rs": "ceae9598acae30925f0632bffc4ae3771d708480",
+    "novaOS/abi/file_tx.rs": "b2f1d63334885e1dd910109e1db46f5628e73528",
+    "novaOS/abi/files.rs": "58094e009af85ad1c89a04c015a0659ff5532126",
+    "novaOS/abi/native.rs": "7da4a6e25ea0dcb350d344ba35d2f757af621569",
+    "novaOS/abi/syscalls.toml": "619208dfbcd5927fae54d5cea35a1ad1b887f2c6",
+    "novaOS/kernel/build.rs": "323a18921a3a18539089df2d745dfc31ec53296d",
+    "novaOS/user": "3ac0f90d5d02a55dbcef57c66bffb651ee72182a",
+    "novaOS/user/novafs": "999d42c5bdb5e7d64eacc33232b43b39c7c4bc28",
+    "novaOS/user/novafs/Cargo.lock": "544533f390233d31cdc66ba531d6cc5c80df938e",
+    "novaOS/user/storage": "953c558a612a638f69c31e83f696f47f2158848a"
+  },
+  "tree": "0abbc21df1c355a1b0fc1c17198bd59eab0a7587",
+  "unchanged_since_T6": [
+    "novaOS/user/novafs",
+    "novaOS/user/storage",
+    "novaOS/abi/syscalls.toml",
+    "novaOS/abi/native.rs",
+    "novaOS/abi/block.rs",
+    "novaOS/abi/block_stream.rs",
+    "novaOS/abi/file_tx.rs",
+    "novaOS/abi/files.rs"
+  ]
+}

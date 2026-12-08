@@ -1,0 +1,139 @@
+{
+  "binaries": {
+    "aarch64-apple-darwin/old-target": "10461cbbd5193a20f7426736ac32fa7ed936ab1ee371af7111df4dd27a70432b",
+    "aarch64-apple-darwin/target": "27fa1e8bd8fc067ba0c43fba11ae437180a7d97822e824e4a4777637d9d74301",
+    "x86_64-apple-darwin/old-target": "4e8d0eba4099aa3f2516f6559877753c33f35e8022fa0a10b92edb9a8a6a7ebe",
+    "x86_64-apple-darwin/target": "03fd400aac09c153e63bc1e02cb3f86e5e287ad0e8b16db1dab38fbedd84a73b"
+  },
+  "exchange": [
+    {
+      "images_source_et_alias_verifiees": true,
+      "lecteur": "x86_64-apple-darwin",
+      "lignees": 2,
+      "octets_compares": 59017,
+      "producteur": "aarch64-apple-darwin",
+      "restaurations": 2,
+      "secteur": 512
+    },
+    {
+      "images_source_et_alias_verifiees": true,
+      "lecteur": "x86_64-apple-darwin",
+      "lignees": 2,
+      "octets_compares": 59017,
+      "producteur": "aarch64-apple-darwin",
+      "restaurations": 2,
+      "secteur": 4096
+    },
+    {
+      "images_source_et_alias_verifiees": true,
+      "lecteur": "aarch64-apple-darwin",
+      "lignees": 2,
+      "octets_compares": 59017,
+      "producteur": "x86_64-apple-darwin",
+      "restaurations": 2,
+      "secteur": 512
+    },
+    {
+      "images_source_et_alias_verifiees": true,
+      "lecteur": "aarch64-apple-darwin",
+      "lignees": 2,
+      "octets_compares": 59017,
+      "producteur": "x86_64-apple-darwin",
+      "restaurations": 2,
+      "secteur": 4096
+    }
+  ],
+  "historical": "8cb656c771884a11ac69729eefa0fd3d79ba2998",
+  "portable": {
+    "aarch64-unknown-none-softfloat": "88ce20d7a52d02c22966895442df711b49e660b0552d397427d2a54228e4c348",
+    "x86_64-unknown-none": "704e8d743ecaa725938240aa44b04264a7a08e260d52e1299b78538e62986298"
+  },
+  "seconds": 184.029,
+  "source": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+  "tests": [
+    [
+      "aarch64-apple-darwin",
+      "p9_temps",
+      "horloge_profils_et_cycles",
+      "passed"
+    ],
+    [
+      "aarch64-apple-darwin",
+      "p9_migration",
+      "historiques_publics_et_temoin",
+      "passed"
+    ],
+    [
+      "aarch64-apple-darwin",
+      "p9_pannes",
+      "transaction_p9_interrompue_dates_renommage_snapshot_et_clone",
+      "passed"
+    ],
+    [
+      "aarch64-apple-darwin",
+      "p7_secure",
+      "clones_compression_export_restauration_et_divergence_de_deux_images",
+      "passed"
+    ],
+    [
+      "aarch64-apple-darwin",
+      "p8_scrub",
+      "reconstruction_du_certificat_et_remontage",
+      "passed"
+    ],
+    [
+      "aarch64-apple-darwin",
+      "durability",
+      "p1_crash_at_each_protocol_boundary",
+      "passed"
+    ],
+    [
+      "aarch64-apple-darwin",
+      "transactions_t5",
+      "admission_is_all_or_nothing_and_cannot_spend_the_unlink_reserve",
+      "passed"
+    ],
+    [
+      "x86_64-apple-darwin",
+      "p9_temps",
+      "horloge_profils_et_cycles",
+      "passed"
+    ],
+    [
+      "x86_64-apple-darwin",
+      "p9_migration",
+      "historiques_publics_et_temoin",
+      "passed"
+    ],
+    [
+      "x86_64-apple-darwin",
+      "p9_pannes",
+      "transaction_p9_interrompue_dates_renommage_snapshot_et_clone",
+      "passed"
+    ],
+    [
+      "x86_64-apple-darwin",
+      "p7_secure",
+      "clones_compression_export_restauration_et_divergence_de_deux_images",
+      "passed"
+    ],
+    [
+      "x86_64-apple-darwin",
+      "p8_scrub",
+      "reconstruction_du_certificat_et_remontage",
+      "passed"
+    ],
+    [
+      "x86_64-apple-darwin",
+      "durability",
+      "p1_crash_at_each_protocol_boundary",
+      "passed"
+    ],
+    [
+      "x86_64-apple-darwin",
+      "transactions_t5",
+      "admission_is_all_or_nothing_and_cannot_spend_the_unlink_reserve",
+      "passed"
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "compiled": [
+    [
+      "aarch64-apple-darwin",
+      "standalone",
+      "test",
+      "--tests",
+      "--no-run"
+    ],
+    [
+      "aarch64-apple-darwin",
+      "assembled",
+      "test",
+      "--all-features",
+      "--no-run"
+    ],
+    [
+      "aarch64-apple-darwin",
+      "assembled",
+      "build",
+      "--examples",
+      "--all-features"
+    ],
+    [
+      "x86_64-apple-darwin",
+      "standalone",
+      "test",
+      "--tests",
+      "--no-run"
+    ],
+    [
+      "x86_64-apple-darwin",
+      "assembled",
+      "test",
+      "--all-features",
+      "--no-run"
+    ],
+    [
+      "x86_64-apple-darwin",
+      "assembled",
+      "build",
+      "--examples",
+      "--all-features"
+    ]
+  ],
+  "engine": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+  "imports": {
+    "novaOS/abi/file_tx.rs": "887c3c0ed5c3066a6fb5e678a1c82c492c33850b8670708e53358f3e8be161b6",
+    "novaOS/user/novafs/files/tmp_store.rs": "7ba78b03978e15f9b9703e91b41d4e9bda3e1b38206d1428ff377b85d2c21924",
+    "novaOS/user/novafs/transactions.rs": "cfcf7df16baab6c5e2052b089d56c64b119c06fa3a6a0d920fad66a16e9deaf7",
+    "novaOS/user/novafs/transactions/operations.rs": "ccabe9704d7eb3b8461dea18555c93210cd98600f70b3cc19752b8832ca5791e"
+  },
+  "os": "84d18d6eaf5a2ae09e5d24386d99ca98ceda0f76",
+  "seconds": 105.272
+}

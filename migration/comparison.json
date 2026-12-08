@@ -1,0 +1,54 @@
+{
+  "binaries": {
+    "aarch64-apple-darwin/host/novafs": {
+      "bytes": 3223920,
+      "sha256": "27fa1e8bd8fc067ba0c43fba11ae437180a7d97822e824e4a4777637d9d74301"
+    },
+    "aarch64-apple-darwin/host/novafs-bench": {
+      "bytes": 1342064,
+      "sha256": "db2ec4042fc76f358a74955272a4cdd70528bdc3ec8aafc2d3a79820de18abe1"
+    },
+    "aarch64-unknown-none-softfloat/portable/libnovafs.rlib": {
+      "bytes": 5473376,
+      "sha256": "36b1a0b922ea0798ae10a65837e53b18e178a06d1421bfd3ef0e0cfb54627dd2"
+    },
+    "aarch64-unknown-none-softfloat/service/novaos-storage": {
+      "bytes": 263576,
+      "sha256": "1ec27a81bd3bf597cf8411a7fbd9f1daa8a93e46b52733abd7b17e26afa321f0"
+    },
+    "aarch64-unknown-none-softfloat/transactions-t3/novaos-storage": {
+      "bytes": 316824,
+      "sha256": "28e42836c84bb7e565144f22e825d8b45835ef626a69867f711d4f14bb5a963b"
+    },
+    "x86_64-apple-darwin/host/novafs": {
+      "bytes": 3734496,
+      "sha256": "03fd400aac09c153e63bc1e02cb3f86e5e287ad0e8b16db1dab38fbedd84a73b"
+    },
+    "x86_64-apple-darwin/host/novafs-bench": {
+      "bytes": 1421616,
+      "sha256": "8780713fa8ac993044b2fc9884f6e1b8862c7a9f46aeac652a16933bf291b630"
+    },
+    "x86_64-unknown-none/portable/libnovafs.rlib": {
+      "bytes": 5392192,
+      "sha256": "800e29a6ba45f66cb0ce23943d36c31ab915796e0aa51de83d65d9c8b118086a"
+    },
+    "x86_64-unknown-none/service/novaos-storage": {
+      "bytes": 284056,
+      "sha256": "2188aa76bafbc43ff070c5fcdde79c9d075989ba4f6c775db1c0b5ee85b47988"
+    },
+    "x86_64-unknown-none/transactions-t3/novaos-storage": {
+      "bytes": 345496,
+      "sha256": "ab88c95b0441e18a213421d2f7d8fb42f2c7566a3edcee846796f0a6e5a6ef6a"
+    }
+  },
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "differences": [],
+  "extracted": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+  "graphs_equal": true,
+  "machine": "arm64",
+  "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "seconds": 115.685,
+  "source": "84d18d6eaf5a2ae09e5d24386d99ca98ceda0f76",
+  "system": "27.2.1",
+  "tree": "0abbc21df1c355a1b0fc1c17198bd59eab0a7587"
+}

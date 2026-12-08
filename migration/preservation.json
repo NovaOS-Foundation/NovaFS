@@ -1,0 +1,42 @@
+{
+  "byte_comparisons": [
+    "aarch64-apple-darwin/host/novafs",
+    "aarch64-apple-darwin/host/novafs-bench",
+    "aarch64-unknown-none-softfloat/portable/libnovafs.rlib",
+    "aarch64-unknown-none-softfloat/service/novaos-storage",
+    "aarch64-unknown-none-softfloat/transactions-t3/novaos-storage",
+    "x86_64-apple-darwin/host/novafs",
+    "x86_64-apple-darwin/host/novafs-bench",
+    "x86_64-unknown-none/portable/libnovafs.rlib",
+    "x86_64-unknown-none/service/novaos-storage",
+    "x86_64-unknown-none/transactions-t3/novaos-storage"
+  ],
+  "projection": {
+    "distinct_blobs": 851,
+    "identical_replay": true,
+    "occurrences": 16235,
+    "source": "84d18d6eaf5a2ae09e5d24386d99ca98ceda0f76",
+    "tip": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+    "tree": "0abbc21df1c355a1b0fc1c17198bd59eab0a7587",
+    "verified_commits": 48
+  },
+  "recovery": {
+    "commits": 1103,
+    "files": {
+      "NovaCoreUtils/lot01/differentiel-20261207.tar.gpg": "9eb50becfe483122b804acb59774e0574229316e9f287489e3a484e51e70adf4",
+      "NovaFS/lot02/NovaFS-02.tar.gpg": "0a7b80ab41645cc7806ad7738aa9182f544b2fa0e2098de1810c1fceff2ad7cf",
+      "references.bundle.gpg": "4221290c84d5dd536b5fb4f78960c73eb52d80a6a41b24778f76d2d659e1cccd"
+    },
+    "fsck": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "objects": 27144,
+    "private": 86,
+    "refs": 175,
+    "seconds": 17.83,
+    "states": 18,
+    "trees": 10
+  }
+}
