@@ -1,0 +1,25 @@
+{
+  "engine": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+  "seconds": 16.608,
+  "source": "84d18d6eaf5a2ae09e5d24386d99ca98ceda0f76",
+  "targets": {
+    "aarch64-unknown-none-softfloat": {
+      "bytes": 5294538,
+      "equal": [
+        "original",
+        "first",
+        "second"
+      ],
+      "sha256": "1072ee9324d1a2f03e6a8276e41edb43a1ce222e95a6d027238b27eae2bcb93c"
+    },
+    "x86_64-unknown-none": {
+      "bytes": 5211984,
+      "equal": [
+        "original",
+        "first",
+        "second"
+      ],
+      "sha256": "4c6afe3a76ea3aaa391ce6e3b402640204b7a402d47541de35025e205ca6a877"
+    }
+  }
+}

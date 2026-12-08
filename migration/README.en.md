@@ -43,6 +43,14 @@ All [39 T1–T6 digests](evidence.json) were checked. Tree and relevant artifact
 - T1 models reservations and completion credit. T2 stages a private CoW batch with barriers. Of 720 cuts per ISA, 632 recovered old state, 76 new state and **12 refused**. T3 arbitrates file-v2 and negotiated operations by rights and object. An engaged publication may finish after client loss. T4 separates volume, receipt and freshness, retaining uncertainty or quarantine where required.
 - T5 protects reserves and batches writes. Keep the 6F saturation counterexample. Underprovisioning or pinned blocks can still prevent deletion. T6 closes the experimental profile across four configurations and 16 historical boots. Limits include a wholly new 4 MiB application batch, conditional progress, loaded p99 and per-actor costs. No capability expansion, general destination replacement or production promotion.
 
+## GitHub recovery and Rust paths
+
+The [fresh checkout](checkout.json) of the first publication contains 48 projected revisions and the migration dossier. The six standalone offline builds took 21.617 s. All four Darwin programs kept their hashes across directories. On isolated input copies the verifier rejected a changed lock, a missing lock and an extra module.
+
+**Reproduced difference.** Each default bare Rust archive embeds its checkout path 76 times. Changing directories changed the size by 152 bytes and the digest. This limits direct cross-directory comparisons. The ten same-path comparisons remain valid.
+
+The [controlled repeat](normalized.json) keeps target software options and remaps source and cache prefixes only for final library compilation. Six builds took 16.608 s. For each ISA all three archives from the exported monorepo, independent checkout and GitHub clone then matched byte for byte. Compare hashes within the same profile. This lab recipe leaves production builders untouched. Different compilers or SDKs remain outside the claim.
+
 ## Next step subject to approval
 
 1. Only after approval prepare a separate OS branch. Pin URL, pure commit, tree and Cargo locks. Validate clean sources before any parallel Cargo work. Recreate sibling novaFS and novaOS directories only in fresh external staging. Reject missing, altered or substituted inputs. Keep network fetching explicit.

@@ -55,3 +55,14 @@ cmp migration/history.json "$BUILD/history.json"
 Stage the four Git imports alongside the engine for tests that include adapter modules and the replay example. The comparison exports the service inputs and reproduces linker options, comparing dependency graphs, lengths, digests and bytes. Paths and tool versions can affect output across machines. Compare pairs on one host. Durations and warnings are diagnostic. Projection creates only a fresh control repository. Running it from recovered objects also verifies historical path selection.
 
 Conserver les JSON et écarts utiles, puis retirer uniquement les répertoires temporaires créés pour ces contrôles. Keep the JSON results and meaningful differences, then retire only the scratch directories created for these checks.
+
+## Comparaison entre chemins / Cross-directory comparison
+
+Pour comparer les bibliothèques nues par défaut entre répertoires, utiliser une seconde copie complète vérifiée à un autre chemin. La recette conserve les options de cible. Elle ajoute deux substitutions de préfixe à la seule invocation finale de rustc. [Mesures initiales](checkout.json) · [Résultats normalisés](normalized.json).
+
+To compare default bare libraries at distinct paths, supply a second verified full checkout. The [recipe](normalize.py) keeps target options and adds two path mappings only to the final rustc invocation. Compare within each target and flag set.
+
+```sh
+: "${SECOND_FS:?second complete NovaFS checkout at a different path}"
+python3 -B migration/normalize.py "$OS_SRC" "$PWD" "$SECOND_FS" "$BUILD/normalized"
+```

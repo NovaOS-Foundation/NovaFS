@@ -1,0 +1,52 @@
+{
+  "api": "9dc4fed1977248155d867be392dfb4740759773e",
+  "artifacts": {
+    "aarch64-apple-darwin/novafs": "27fa1e8bd8fc067ba0c43fba11ae437180a7d97822e824e4a4777637d9d74301",
+    "aarch64-apple-darwin/novafs-bench": "db2ec4042fc76f358a74955272a4cdd70528bdc3ec8aafc2d3a79820de18abe1",
+    "aarch64-unknown-none-softfloat/libnovafs.rlib": "0d4f83a725ce24c7c7dd92c7860d393fe25944cb259057703cf4fe2965062b0e",
+    "x86_64-apple-darwin/novafs": "03fd400aac09c153e63bc1e02cb3f86e5e287ad0e8b16db1dab38fbedd84a73b",
+    "x86_64-apple-darwin/novafs-bench": "8780713fa8ac993044b2fc9884f6e1b8862c7a9f46aeac652a16933bf291b630",
+    "x86_64-unknown-none/libnovafs.rlib": "0bc7ca9169e49aa9da302e410b3358d0d49bd8ace7c2c80ff1ea045b40cfeb60"
+  },
+  "comparison": "OK f38b6404a2b0a7b14dabf732706744b76b408ebc 544 files, 48 projected commits, 39 historical checksums, source comparison True\n",
+  "fsck": true,
+  "git": {
+    "refs/heads/main": "9dc4fed1977248155d867be392dfb4740759773e"
+  },
+  "main": "9dc4fed1977248155d867be392dfb4740759773e",
+  "n": 49,
+  "path_effect": {
+    "aarch64-unknown-none-softfloat": {
+      "first": {
+        "bytes": 5299778,
+        "path_occurrences": 76,
+        "sha256": "88ce20d7a52d02c22966895442df711b49e660b0552d397427d2a54228e4c348"
+      },
+      "second": {
+        "bytes": 5299930,
+        "path_occurrences": 76,
+        "sha256": "0d4f83a725ce24c7c7dd92c7860d393fe25944cb259057703cf4fe2965062b0e"
+      }
+    },
+    "x86_64-unknown-none": {
+      "first": {
+        "bytes": 5217224,
+        "path_occurrences": 76,
+        "sha256": "704e8d743ecaa725938240aa44b04264a7a08e260d52e1299b78538e62986298"
+      },
+      "second": {
+        "bytes": 5217376,
+        "path_occurrences": 76,
+        "sha256": "0bc7ca9169e49aa9da302e410b3358d0d49bd8ace7c2c80ff1ea045b40cfeb60"
+      }
+    }
+  },
+  "refusals": [
+    "altered",
+    "missing",
+    "extra"
+  ],
+  "seconds": 21.617,
+  "source": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+  "standalone": "OK f38b6404a2b0a7b14dabf732706744b76b408ebc 544 files, 48 projected commits, 39 historical checksums, source comparison False\n"
+}

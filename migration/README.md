@@ -43,6 +43,14 @@ Les [39 empreintes T1–T6](evidence.json) ont été revérifiées. Aucun rejeu 
 - T1 modélise les réservations et le crédit de terminaison. T2 garde le lot CoW privé et ses barrières. Sur 720 coupures par ISA, 632 états anciens, 76 nouveaux et **12 refus**. T3 arbitre file-v2 et les transactions négociées selon droits et objets. La perte du client peut laisser finir une publication engagée. T4 distingue volume, reçu et fraîcheur, avec issue indéterminée ou quarantaine si nécessaire.
 - T5 protège les réserves et groupe les écritures. Conserver le contre-exemple de saturation 6F. Un volume sous-provisionné ou des blocs épinglés peuvent encore empêcher la suppression. T6 clôt le profil expérimental sur quatre configurations et 16 démarrages historiques. Restent notamment les limites du lot applicatif entièrement neuf de 4 Mio, la progression conditionnelle, le p99 en charge et les coûts par acteur. Aucun élargissement de capacité, remplacement général de destination ou passage en production.
 
+## Contrôle depuis GitHub et chemins Rust
+
+Le [clone vierge](checkout.json) de la première publication contient les 48 révisions projetées et le dossier de migration. La construction autonome hors ligne des six produits a pris 21,617 s. Les quatre exécutables Darwin conservent leurs empreintes malgré le changement de dossier. Sur copie isolée, le vérificateur a refusé un verrou altéré, un verrou absent et un module supplémentaire.
+
+**Écart reproduit.** À options par défaut, chaque archive Rust nue contient 76 occurrences du chemin de sa copie de travail. Le changement de dossier modifie sa taille de 152 octets et son SHA. Ce résultat limite toute comparaison directe entre dossiers. Il reste compatible avec l’identité des dix produits mesurés à chemin constant.
+
+La [contre-épreuve](normalized.json) conserve les options logicielles de la cible et normalise les préfixes source et cache uniquement pour la compilation finale de la bibliothèque. Les six constructions ont pris 16,608 s. Pour chaque ISA, les trois fichiers issus du monorepo exporté, du dépôt autonome et du clone GitHub sont alors identiques octet par octet. Comparer les empreintes au sein du même profil. Cette recette de laboratoire ne modifie aucun constructeur de production et ne garantit pas l’identité entre compilateurs ou SDK différents.
+
 ## Étape suivante soumise à décision
 
 1. Après accord, préparer une branche distincte dans OS. Verrouiller URL, commit pur, arbre et verrous Cargo. Exiger une source propre et vérifiée avant tout appel Cargo parallèle. Reconstituer uniquement dans un répertoire externe vierge la géométrie `novaFS/` voisine de `novaOS/`. Refuser une entrée absente, altérée ou substituée. Aucun téléchargement implicite.
