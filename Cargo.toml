@@ -47,6 +47,8 @@ required-features = ["experimental-transactions"]
 
 [features]
 experimental-transactions = []
+# Mesure d'allocation du banc NovaAuth R2 (QEMU), absente de la construction ordinaire.
+diagnostic-lab = []
 prototype-es-groupees = []
 check-metrics = []
 bench-coordinator = []

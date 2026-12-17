@@ -502,6 +502,12 @@ impl<D: Device> Engine<D> {
     pub fn set_cache_budget(&self, bytes: usize) -> Result<()> {
         self.cache().set_budget(bytes)
     }
+    /// Octets réservés par l'allocateur d'espace et la table des nœuds (banc R2).
+    #[cfg(feature = "diagnostic-lab")]
+    pub fn diagnostic_alloc_bytes(&self) -> (usize, usize) {
+        (self.alloc.space.0.capacity() * core::mem::size_of::<crate::space::Run>(),
+         self.alloc.nodes.capacity() * core::mem::size_of::<u64>())
+    }
     pub fn cache_stats(&self) -> crate::CacheStats {
         self.cache().stats()
     }
