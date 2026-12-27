@@ -1,6 +1,9 @@
 //! Oracles différentiels de contenu et images malformées à sommes valides.
 use super::*;
-use crate::{Ids, Mode, device::SimDevice};
+use crate::{
+    Ids, Mode,
+    device::{Persistence, SimDevice},
+};
 
 const IDS: Ids = Ids {
     fs: [1; 16],
@@ -271,6 +274,58 @@ fn p9_scrub_refuse_une_fraction_non_canonique_meme_sous_des_empreintes_valides()
         assert_ne!(result.status, Status::Healthy);
         assert_eq!(image.control().snapshot().bytes()?, stable);
         assert!(Engine::mount_current(image, IDS, Mode::ReadWrite).is_err());
+    }
+    Ok(())
+}
+
+#[test]
+fn exchange_swaps_two_names_or_nothing_at_every_cut() -> Result<()> {
+    let start = || -> Result<_> {
+        let mut fs = Engine::format_p9(
+            SimDevice::new(512, 4096)?,
+            IDS,
+            crate::time::Atime::Relative,
+            None,
+        )?;
+        fs.mkdir("/clear")?;
+        fs.create("/clear/inside")?;
+        let id = fs.stat("/clear/inside")?.id;
+        fs.prepare_write_id(id, 0, b"old")?.commit()?;
+        fs.create("/sealed")?;
+        Ok(fs)
+    };
+    let mut fs = start()?;
+    let root = fs.root_id();
+    let (a, b) = (fs.stat("/clear")?.id, fs.stat("/sealed")?.id);
+    for wrong in [("clear", "clear"), ("clear", "none"), ("", "clear"), ("a/b", "clear")] {
+        assert!(fs.exchange(root, wrong.0, wrong.1).is_err());
+    }
+    assert!(matches!(fs.exchange(b, "x", "y"), Err(Error::NotDirectory)));
+    fs.exchange(root, "clear", "sealed")?;
+    assert_eq!((fs.stat("/clear")?.id, fs.stat("/sealed")?.id), (b, a));
+    let image = start()?.into_device().control().snapshot();
+    let run = |cut: Option<usize>| {
+        let dev = image.device();
+        let control = dev.control();
+        let mut fs = Engine::mount_current(dev, IDS, Mode::ReadWrite)?;
+        control.trace(cut, None);
+        let done = fs.exchange(root, "clear", "sealed").is_ok();
+        Ok::<_, Error>((control, done))
+    };
+    let points = run(None)?.0.events().len();
+    assert!(points > 2);
+    for cut in 0..points {
+        for kept in [Persistence::None, Persistence::Newest(usize::MAX)] {
+            let (control, done) = run(Some(cut))?;
+            assert!(!done);
+            control.power_cut(kept)?;
+            let fs = Engine::mount_current(control.snapshot().device(), IDS, Mode::ReadOnly)?;
+            fs.verify()?;
+            let now = (fs.stat("/clear")?.id, fs.stat("/sealed")?.id);
+            assert!(now == (b, a) || now == (a, b));
+            let inside = if now.0 == a { "/clear/inside" } else { "/sealed/inside" };
+            assert_eq!(fs.inspect_id(fs.stat(inside)?.id, 0, 8)?, b"old");
+        }
     }
     Ok(())
 }

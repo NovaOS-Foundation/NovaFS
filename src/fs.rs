@@ -5,6 +5,7 @@ pub(crate) mod batch;
 mod check;
 mod composed;
 mod data;
+mod exchange;
 #[cfg(all(feature = "prototype-es-groupees", not(target_os = "none")))]
 #[path = "../lab/es-groupees/preparation.rs"]
 mod groupe;
