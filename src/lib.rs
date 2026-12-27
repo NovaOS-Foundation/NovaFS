@@ -50,7 +50,7 @@ pub use fs::BlocGroupe;
 pub use fs::batch::{
     Batch, BatchBase, BatchCondition, BatchObject, BatchOp, BatchState, BatchTarget, BatchWriter,
 };
-pub use fs::{Kind, Stat};
+pub use fs::{Entry, Kind, Stat};
 
 pub const BLOCK_BYTES: usize = 4096;
 pub const MAX_BLOCKS: u64 = 2_097_152;

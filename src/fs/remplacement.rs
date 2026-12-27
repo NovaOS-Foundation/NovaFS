@@ -9,73 +9,14 @@ mod protocole;
 mod recuperation;
 mod utm;
 
-#[derive(Clone, Copy)]
-struct Entree<'a> {
-    parent: u64,
-    nom: &'a str,
-    id: u64,
+/// Le banc exerce la primitive livrée, `Engine::replace_file`.
+fn entree<'a, D: Device>(fs: &Engine<D>, parent: u64, name: &'a str) -> Result<Entry<'a>> {
+    let Stat { id, revision, .. } = fs.lookup_at(parent, name)?;
+    Ok(Entry { parent, name, id, revision })
 }
 
-impl Entree<'_> {
-    fn fichier(self, vue: &impl View) -> Result<Object> {
-        if !valid_name(self.nom) || live(vue, self.parent)?.stat.kind != Kind::Directory {
-            return Err(Error::Invalid("parent ou nom du remplacement"));
-        }
-        let cle = name_key(self.parent, self.nom);
-        let valeur = get(vue, Family::Names, &cle)?.ok_or(Error::NotFound)?;
-        if number(&valeur)? != self.id {
-            return Err(Error::Invalid("identité du remplacement périmée"));
-        }
-        let fichier = live(vue, self.id)?;
-        if fichier.stat.kind != Kind::File {
-            return Err(Error::IsDirectory);
-        }
-        Ok(fichier)
-    }
-}
-
-/// Publication commune au déplacement et à la copie dont la candidate est complète.
-/// Cette primitive privée au banc ne confère aucune autorité IPC.
-fn remplacer<D: Device>(fs: &mut Engine<D>, source: Entree, destination: Entree) -> Result<()> {
-    if fs.atime_policy().is_none() || source.id == destination.id {
-        return Err(Error::Invalid("remplacement de deux fichiers P9 distincts"));
-    }
-    fs.transact(false, |tx| {
-        let mut nouveau = source.fichier(tx)?;
-        let mut ancien = destination.fichier(tx)?;
-        let revision = generation(tx)?;
-
-        // Le nom destination reste présent. L'objet évincé emprunte la collecte P9.
-        tx.resize_logical(ancien.stat.size, 0)?;
-        let cle = ancien.stat.id.to_le_bytes();
-        if let Some((premier, _)) = data::first_extent(tx, ancien.stat.id, 0)? {
-            ancien.dead = true;
-            ancien.parent = 0;
-            ancien.name.clear();
-            ancien.stat.revision = revision;
-            ancien.times.ctime = tx.now;
-            save_object(tx, &ancien)?;
-            tx.put(Family::Garbage, cle.to_vec(), gc_value(premier))?;
-        } else {
-            tx.remove(Family::Objects, &cle)?;
-        }
-        tx.remove(Family::Names, &name_key(source.parent, source.nom))?;
-        tx.put(
-            Family::Names,
-            name_key(destination.parent, destination.nom),
-            source.id.to_le_bytes().to_vec(),
-        )?;
-        nouveau.parent = destination.parent;
-        nouveau.name = destination.nom.to_owned();
-        nouveau.stat.revision = revision;
-        nouveau.times.ctime = tx.now;
-        save_object(tx, &nouveau)?;
-        touch(tx, source.parent)?;
-        if source.parent != destination.parent {
-            touch(tx, destination.parent)?;
-        }
-        Ok(())
-    })
+fn remplacer<D: Device>(fs: &mut Engine<D>, source: Entry, destination: Entry) -> Result<()> {
+    fs.replace_file(source, destination)
 }
 
 const IDS: Ids = Ids {
@@ -87,14 +28,8 @@ const NOUVEAU: &[u8] = b"Deuxieme version, entierement synchronisee";
 
 /// Adaptateur du banc de snapshots chiffrés. Absent des bibliothèques clientes.
 pub(crate) fn remplacer_deux_fichiers_du_banc<D: Device>(fs: &mut Engine<D>) -> Result<()> {
-    let entree = |nom| -> Result<_> {
-        Ok(Entree {
-            parent: fs.root_id(),
-            nom,
-            id: fs.stat(nom)?.id,
-        })
-    };
-    let (source, cible) = (entree("source")?, entree("cible")?);
+    let racine = fs.root_id();
+    let (source, cible) = (entree(fs, racine, "source")?, entree(fs, racine, "cible")?);
     remplacer(fs, source, cible)
 }
 
@@ -107,8 +42,8 @@ impl Clock for Horloge {
 
 struct Cas {
     image: SimSnapshot,
-    source: Entree<'static>,
-    destination: Entree<'static>,
+    source: Entry<'static>,
+    destination: Entry<'static>,
     copie: bool,
 }
 
@@ -131,16 +66,8 @@ impl Cas {
         } else {
             "original"
         };
-        let source = Entree {
-            parent: fs.root_id(),
-            nom,
-            id: fs.stat(nom)?.id,
-        };
-        let destination = Entree {
-            parent: fs.stat("/sortie")?.id,
-            nom: "cible",
-            id: fs.stat("/sortie/cible")?.id,
-        };
+        let source = entree(&fs, fs.root_id(), nom)?;
+        let destination = entree(&fs, fs.stat("/sortie")?.id, "cible")?;
         Ok(Self {
             image: fs.unmount()?.control().snapshot(),
             source,
@@ -176,9 +103,9 @@ impl Cas {
             Timestamp::utc(if publie { 200 } else { 100 }, 0)?
         );
         if publie {
-            assert!(matches!(fs.stat(self.source.nom), Err(Error::NotFound)));
+            assert!(matches!(fs.stat(self.source.name), Err(Error::NotFound)));
         } else {
-            assert_eq!(fs.stat(self.source.nom)?.id, self.source.id);
+            assert_eq!(fs.stat(self.source.name)?.id, self.source.id);
         }
         if self.copie || !publie {
             let original = fs.stat("/original")?;
@@ -204,14 +131,11 @@ fn qualifier(secteur: u32, copie: bool, decaler: bool) -> Result<()> {
     let (mut fs, ctl) = cas.ouvrir()?;
     let ancien = fs.receipt();
     ctl.trace(None, None);
-    let perimee = Entree {
-        id: cas.destination.id + 1000,
-        ..cas.destination
-    };
-    assert!(matches!(
-        remplacer(&mut fs, cas.source, perimee),
-        Err(Error::Invalid(_))
-    ));
+    let absent = Entry { id: cas.destination.id + 1000, ..cas.destination };
+    let perimee = Entry { revision: cas.destination.revision + 1, ..cas.destination };
+    for refusee in [absent, perimee] {
+        assert!(matches!(remplacer(&mut fs, cas.source, refusee), Err(Error::Invalid(_))));
+    }
     assert!(ctl.events().is_empty());
     cas.verifier(&fs, false)?;
     remplacer(&mut fs, cas.source, cas.destination)?;

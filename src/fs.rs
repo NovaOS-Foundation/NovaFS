@@ -11,6 +11,8 @@ mod groupe;
 #[cfg(all(feature = "prototype-es-groupees", not(target_os = "none")))]
 pub use groupe::BlocGroupe;
 mod record;
+mod replace;
+pub use replace::Entry;
 use crate::{
     Device, Engine, Error, Result, Tx, View,
     codec::Ref,
