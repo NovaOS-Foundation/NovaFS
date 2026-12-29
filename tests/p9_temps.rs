@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 use novafs::device::SimDevice;
 use novafs::time::{Atime, Clock, Times, Timestamp};
-use novafs::{Engine, Ids, Mode, Result};
+use novafs::{Engine, Error, Ids, Mode, Result};
 use std::sync::{Arc, Mutex};
 struct TestClock(Mutex<Timestamp>);
 impl Clock for TestClock {
@@ -200,5 +200,53 @@ fn migration_autonome_interrompue_relecture_de_chaque_phase() -> Result<()> {
             trace.len()
         );
     }
+    Ok(())
+}
+
+/// Volume plein : la date d'accès ne s'écrit plus, mais lire et lister continuent.
+#[test]
+fn lire_et_lister_un_volume_plein() -> Result<()> {
+    let stamp = |s| Timestamp::utc(s, 0);
+    let clock = Arc::new(TestClock(Mutex::new(stamp(100)?)));
+    let ids = Ids { fs: [31; 16], lv: [32; 16] };
+    let mut fs = Engine::format_p9(SimDevice::new(512, 4096)?, ids, Atime::Strict, Some(clock.clone()))?;
+    fs.mkdir("/a")?;
+    fs.create("/a/g")?;
+    fs.write("/a/g", 0, b"abc")?;
+    fs.create("/lest")?;
+    let mut fin = 0;
+    for pas in [65536, 4096] {
+        loop {
+            match fs.write("/lest", fin, &vec![1; pas]) {
+                Ok(_) => fin += pas as u64,
+                Err(Error::NoSpace) => break,
+                Err(e) => return Err(e),
+            }
+        }
+    }
+    for n in 0.. {
+        match fs.create(&format!("/{n}")) {
+            Ok(()) => {}
+            Err(Error::NoSpace) => break,
+            Err(e) => return Err(e),
+        }
+    }
+    // Comme le service de NovaOS, qui garde de quoi lancer des programmes.
+    fs.reserve_directory_admission();
+    assert!(matches!(fs.set_times("/a", Some(stamp(150)?), None), Err(Error::NoSpace)));
+    clock.tick(stamp(200)?);
+    let avant = fs.times("/a")?;
+    for _ in 0..100 {
+        assert_eq!(fs.list_access("/a", None, 8)?, ["g"]);
+        assert_eq!(fs.read_access("/a/g", 0, 3)?, b"abc");
+    }
+    assert_eq!(fs.times("/a")?, avant);
+    fs.verify()?;
+    fs.unlink("/lest")?;
+    while fs.collection_pending()? {
+        fs.collect()?;
+    }
+    fs.list_access("/a", None, 8)?;
+    assert_eq!(fs.times("/a")?.atime, stamp(200)?);
     Ok(())
 }

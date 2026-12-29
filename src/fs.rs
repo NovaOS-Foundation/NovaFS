@@ -420,7 +420,7 @@ impl<D: Device> Engine<D> {
         if self.read_only() || policy == crate::time::Atime::No {
             return Ok(());
         }
-        self.transact(false, |tx| {
+        let fait = self.transact(false, |tx| {
             let mut obj = by_id(tx, id)?;
             if policy.update(obj.times, tx.now) {
                 obj.times.atime = tx.now;
@@ -428,7 +428,13 @@ impl<D: Device> Engine<D> {
                 save_object(tx, &obj)?;
             }
             Ok(())
-        })
+        });
+        // Volume plein : la date d'accès attend. Lire et lister restent possibles, sinon
+        // personne ne pourrait choisir quoi retirer.
+        match fait {
+            Err(Error::NoSpace) => Ok(()),
+            fait => fait,
+        }
     }
 
     /// Lecture applicative. Les vérificateurs utilisent inspect_id.
